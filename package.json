@@ -1,0 +1,10 @@
+{
+  "name": "pingpong-extension",
+  "private": true,
+  "description": "The browser extension that sends requests for the PingPong web app",
+  "license": "MIT",
+  "scripts": {
+    "pack": "mkdir -p builds && rm -f builds/pingpong-extension.zip && cd extension && zip -rqX ../builds/pingpong-extension.zip . -x '*.DS_Store'",
+    "pack:safari": "npm run pack && ./scripts/pack-safari.sh"
+  }
+}

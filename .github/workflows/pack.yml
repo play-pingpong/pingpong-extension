@@ -1,0 +1,27 @@
+name: Pack
+
+on:
+  push:
+    branches: [trunk]
+  pull_request:
+    branches: [trunk]
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Check and pack the extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the scripts and the manifest
+        run: |
+          for file in extension/*.js; do node --check "$file"; done
+          node -e "for (const { js = [] } of require('./extension/manifest.json').content_scripts) for (const file of js) require('fs').accessSync('extension/' + file)"
+      - run: npm run pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pingpong-extension
+          path: builds/pingpong-extension.zip
+          retention-days: 30
