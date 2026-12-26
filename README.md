@@ -2,55 +2,136 @@
 
 # PingPong browser extension
 
-The app is a web page, at [www.playpingpong.app/table](https://www.playpingpong.app/table/). This extension does what a page can't:
+**Lets the PingPong web app send requests to any server.** A small extension for Chrome, Firefox and Safari that does the one thing a web page can't: read responses from servers that don't allow web pages.
 
-- **Sends requests** to servers that don't let web pages read their answers (CORS), and to http addresses. The ones for OAuth 2.0 tokens too
-- **Toolbar button**: opens the app, or goes to the tab that has it
+[![Pack](https://github.com/play-pingpong/pingpong-extension/actions/workflows/pack.yml/badge.svg)](https://github.com/play-pingpong/pingpong-extension/actions/workflows/pack.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-It is for Chrome, Firefox and Safari. The code is the same for all of them and isn't built, but each browser gets its own manifest: `npm run pack` puts them together in `builds`, and makes the zip files for the stores of Chrome and Firefox. The texts, pictures and steps for the stores are in [store](store/README.md).
+## About PingPong
 
-| File | What it does |
+[PingPong](https://github.com/play-pingpong) is an open-source toolkit for working with HTTP APIs. Its [web app](https://www.playpingpong.app/table/) is an API client in a browser tab: you send requests, organize them in collections, check the responses and run test suites.
+
+## Why an extension is needed
+
+Browsers protect their users with a rule called CORS: a web page can only read the response of a server that explicitly allows it. For an API client this is a problem, because most APIs were never meant to be called from a web page, and Safari also blocks plain `http` addresses such as `http://localhost:3000`.
+
+Extensions may send such requests when the user allows it. So this extension sends them on behalf of the web app and passes the responses back. The complete user interface stays in the web app. That keeps the extension small and easy to review, and it rarely needs an update.
+
+The web app also works without the extension, for all servers that allow web pages.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant App as Web app
+    participant Page as page.js
+    participant Bg as background.js
+    participant API as Your API
+    App->>Page: request (window message)
+    Page->>Bg: request (extension message)
+    Bg->>Bg: check sender, address and permission
+    Bg->>API: HTTP request, without browser cookies
+    API-->>Bg: response
+    Bg-->>Page: response
+    Page-->>App: response
+```
+
+Clicking the toolbar button opens the web app, or switches to the tab where it is already open.
+
+## Permissions and security
+
+Whoever controls the web app can send requests through this extension. It therefore does as little as possible by itself:
+
+- **It only answers `www.playpingpong.app/table`.** No other website can reach it, not even other pages of the same site.
+- **It can't send anything until you allow it.** The browser asks for this permission after you click **Allow and send again** in the app, and you can take it back at any time in the browser's settings.
+- **It never adds your browser's cookies** to a request.
+- **It only opens `http` and `https` addresses.**
+- **It stores nothing and reports nothing.** There are no analytics, and requests go directly to the server you entered.
+
+| Permission | Why |
 |---|---|
-| `extension/background.js` | Sends the requests |
-| `extension/page.js` | Passes messages between the web app and `background.js` |
-| `extension/allow.html`, `allow.js` | Asks for access, only in Firefox and Safari. Chrome's version doesn't have them |
-| `manifests/common.json` | What all browsers get, such as the name and the version |
-| `manifests/chrome.json`, `firefox.json`, `safari.json` | What only this browser gets. Another one would warn about it |
+| `https://www.playpingpong.app/*` | To exchange messages with the web app and find its open tab |
+| All sites (optional) | To send requests to the servers you enter. It is not granted at installation. |
 
-The web app's side is in [`app/utils/bridge.ts`](https://github.com/play-pingpong/pingpong-pwa/blob/trunk/app/utils/bridge.ts) of [pingpong-pwa](https://github.com/play-pingpong/pingpong-pwa). Both have to understand each other, so change the messages between them in a way that an older extension still works. The app works without the extension too, and offers it where it helps.
+## Installation
 
-## What keeps it safe
+The extension is being reviewed by the Chrome Web Store, Firefox Add-ons and the App Store. The [downloads page](https://www.playpingpong.app/downloads) will link to it as soon as it is available. Until then, you can install it from the source code.
 
-Whoever controls the web app can send requests through this extension, so it does little by itself:
+You need [Node.js](https://nodejs.org) to put the extension together. There are no dependencies to install.
 
-- It only answers `www.playpingpong.app/table`. No other page can reach it, not even the rest of that website.
-- It can't send anything until someone allows it. The browser asks that, and only after a click.
-- It never sends the cookies this browser has for a server.
-- It only opens `http` and `https` addresses.
+```bash
+git clone https://github.com/play-pingpong/pingpong-extension.git
+cd pingpong-extension
+npm run pack
+```
 
-## Try it
+**Chrome, Edge and other Chromium browsers** (version 121 or newer)
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and select the folder `builds/chrome`.
 
-Run `npm run pack` first, and again after each change. It needs [Node](https://nodejs.org), and nothing to install.
+**Firefox** (version 142 or newer)
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Choose **Load Temporary Add-on** and select `builds/firefox/manifest.json`. Firefox removes it again when it restarts.
 
-**Chrome:** open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder `builds/chrome`.
+**Safari** (macOS 15 or newer, needs Xcode)
+1. Run `npm run pack:safari`.
+2. Open `builds/safari/PingPong/PingPong.xcodeproj` in Xcode, choose your own team for both targets under **Signing & Capabilities**, and run it.
+3. In Safari's settings, turn on PingPong under **Extensions**.
 
-**Firefox:** open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick `builds/firefox/manifest.json`. It is gone after a restart. `npx addons-linter builds/firefox` runs Mozilla's check.
+Then open the [web app](https://www.playpingpong.app/table/). The bar at the bottom shows whether the extension is connected.
 
-**Safari:** `npm run pack:safari` makes an Xcode project in `builds/safari`. Open it and run it, which installs the extension. The team in `scripts/pack-safari.sh` signs both parts, the app and the extension in it.
+## Development
 
-It connects to the web app that is online.
+### Project structure
 
-## Different in Firefox and Safari
+```
+pingpong-extension/
+├── extension/
+│   ├── background.js        Checks and sends the requests
+│   ├── page.js              Passes messages between the web app and background.js
+│   ├── allow.html, .js      Asks for access, in Firefox and Safari
+│   └── icons/
+├── manifests/
+│   ├── common.json          What all browsers share, including name and version
+│   └── chrome.json, firefox.json, safari.json
+├── scripts/                 Put the versions for each browser together
+└── store/                   Texts, pictures and steps for the stores
+```
 
-- In both, a click in the web app doesn't count when an extension asks for access. So a page of the extension opens and asks.
-- In Safari, people give access to one server at a time. It says yes to a question for all servers without asking anyone, and then still refuses each one. So the extension asks for the server of the request, and the web app lets it try each request first.
+The code is plain JavaScript without a build step, and the same for all browsers. Only the manifest differs, because each browser warns about keys that are meant for another one. `npm run pack` merges `common.json` with the file of each browser and writes:
 
-## After the first upload to a store
+| Output | For |
+|---|---|
+| `builds/chrome`, `builds/firefox` | Loading the extension while developing |
+| `builds/pingpong-chrome.zip`, `builds/pingpong-firefox.zip` | Uploading it to the stores |
+| `builds/safari` | The Xcode project, after `npm run pack:safari` |
 
-- For each new upload, raise the version in `manifests/common.json`.
-- Keep the `gecko` ID in `manifests/firefox.json`. Firefox takes another one for a new extension.
-- Put the address of its store page in `STORES` in `app/utils/bridge.ts` of `pingpong-pwa`. The app then links to it, and stops saying that it is coming soon.
+Run `npm run pack` again after each change, and reload the extension in the browser. `npx addons-linter builds/firefox` runs Mozilla's checks, which also run for every pull request.
 
----
+### Differences between browsers
 
-The other repositories are on the [page of PingPong](https://github.com/play-pingpong). MIT licensed, see [LICENSE](LICENSE). PingPong is a product of [0xlabs.space](https://www.0xlabs.space), developed by [0xdps](https://www.dps.codes/).
+- **Asking for permission:** Chrome accepts the click in the web app. Firefox and Safari need a click on a page of the extension, so `allow.html` opens in a new tab.
+- **Safari grants access to one server at a time.** It answers a question for all servers with yes and then still blocks each one. The extension therefore asks for the server of the current request.
+
+### Working with the web app
+
+The other end of the connection is [`app/utils/bridge.ts`](https://github.com/play-pingpong/pingpong-pwa/blob/trunk/app/utils/bridge.ts) in [pingpong-pwa](https://github.com/play-pingpong/pingpong-pwa). The web app is updated much more often than the extension, so a change to the messages has to keep working with the versions that people have installed.
+
+### Releasing
+
+1. Raise the version in `manifests/common.json`. Stores accept each version only once.
+2. Run `npm run pack`, and `npm run pack:safari` for the App Store.
+3. Upload the files as described in the [store guide](store/README.md).
+
+#### After the first upload to a store
+
+- Never change the ID in `manifests/firefox.json`. Firefox would treat the extension as a new one.
+- Add the address of the store page to `STORES` in `app/utils/bridge.ts` of `pingpong-pwa`, so that the web app links to it.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Please read the [contributing guide](https://github.com/play-pingpong/.github/blob/trunk/CONTRIBUTING.md) first, and report security problems [privately](https://github.com/play-pingpong/.github/blob/trunk/SECURITY.md). For questions, see the [support page](https://www.playpingpong.app/support).
+
+## License
+
+[MIT](LICENSE). PingPong is a product of [0xlabs.space](https://www.0xlabs.space), developed by [0xdps](https://www.dps.codes/).
