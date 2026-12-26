@@ -173,4 +173,4 @@ The code of the extension is not minified or built.
 
 ## After a store has accepted it
 
-See "After the first upload to a store" in the [readme](../README.md#after-the-first-upload-to-a-store).
+See "After the first upload to a store" in the [development guide](../DEVELOPMENT.md#after-the-first-upload-to-a-store).
