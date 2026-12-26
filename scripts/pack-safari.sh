@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes the Mac app for the App Store, as an Xcode project in builds/safari, from the zip file for the other stores
+# Makes the Mac app for the App Store, as an Xcode project in builds/safari, from the folder that pack.mjs made there
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -7,9 +7,7 @@ ID=space.zeroxlabs.pingpong
 # Of the Apple developer account. Everyone can read it in a signed app.
 TEAM=BZ2JB93F6F
 OUT=builds/safari
-rm -rf "$OUT"
-mkdir -p "$OUT/extension"
-unzip -q builds/pingpong-extension.zip -d "$OUT/extension"
+rm -rf "$OUT/PingPong"
 xcrun safari-web-extension-packager "$OUT/extension" --project-location "$OUT" --app-name PingPong --bundle-identifier "$ID" --macos-only --copy-resources --no-open --no-prompt --force
 
 # Apple's tool makes the ID of the app from its name, and then Xcode refuses the extension in it.

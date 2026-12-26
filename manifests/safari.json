@@ -1,0 +1,8 @@
+{
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "512": "icons/icon-512.png"
+  }
+}

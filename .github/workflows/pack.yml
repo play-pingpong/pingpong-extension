@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check the scripts and the manifest
-        run: |
-          for file in extension/*.js; do node --check "$file"; done
-          node -e "for (const { js = [] } of require('./extension/manifest.json').content_scripts) for (const file of js) require('fs').accessSync('extension/' + file)"
+      - name: Check the scripts
+        run: for file in extension/*.js; do node --check "$file"; done
       - run: npm run pack
+      - name: Mozilla's check, without warnings
+        run: npx -y addons-linter@10.18.0 builds/pingpong-firefox.zip --warnings-as-errors
       - uses: actions/upload-artifact@v4
         with:
           name: pingpong-extension
-          path: builds/pingpong-extension.zip
+          path: builds/*.zip
           retention-days: 30
