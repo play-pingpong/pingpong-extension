@@ -1,6 +1,13 @@
-# Store listing
+# Publishing the extension in the stores
 
-What the Chrome Web Store, Firefox Add-ons and the App Store ask for, ready to copy. `npm run pack` makes the files to upload:
+This guide has everything needed to publish the [PingPong browser extension](../README.md) in the Chrome Web Store, in Firefox Add-ons and in the App Store: which file to upload, the texts and pictures for the listing, and the answers to the questions each store asks. All texts are ready to copy.
+
+It is meant for the maintainers of PingPong. If you only want to use the extension, see [Installation](../README.md#installation).
+
+## Before you upload
+
+1. Raise the version in `manifests/common.json`. A store accepts each version only once.
+2. Run `npm run pack` to create the files:
 
 | Store | File |
 |---|---|
@@ -8,9 +15,9 @@ What the Chrome Web Store, Firefox Add-ons and the App Store ask for, ready to c
 | Firefox Add-ons | `builds/pingpong-firefox.zip` |
 | App Store | none, it takes the Mac app from Xcode, see below |
 
-Raise the version in `manifests/common.json` for each new upload, and try the extension once before: see the [readme](../README.md#try-it).
+3. Install the extension from the folder `builds` and send a request with it, as described under [Installation](../README.md#installation).
 
-## For all stores
+## Texts and pictures for all stores
 
 **Name:** PingPong - API Testing Tool
 
@@ -166,4 +173,4 @@ The code of the extension is not minified or built.
 
 ## After a store has accepted it
 
-See "After the first upload to a store" in the [readme](../README.md#after-the-first-upload-to-a-store).
+See "After the first upload to a store" in the [development guide](../DEVELOPMENT.md#after-the-first-upload-to-a-store).
