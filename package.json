@@ -4,6 +4,7 @@
   "description": "The browser extension that sends requests for the PingPong web app",
   "license": "MIT",
   "scripts": {
+    "test": "node --test test/*.test.mjs",
     "pack": "node scripts/pack.mjs",
     "pack:safari": "npm run pack && ./scripts/pack-safari.sh"
   }
