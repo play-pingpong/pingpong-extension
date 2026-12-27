@@ -1,0 +1,35 @@
+.github/dependabot.yml
+  s_37f4c19e9b9925::t_342907c939be51 1-10
+.github/workflows/pack.yml
+  s_37f4c19e9b9925::t_50e6e9957b810c 16,19,23
+DEVELOPMENT.md
+  s_37f4c19e9b9925::t_edb13d28caa024 25,42,76
+README.md
+  s_37f4c19e9b9925::t_d9b9b7aa9991e4 53
+extension/background.js
+  s_37f4c19e9b9925::t_df8fdf12e49552 79,86-110
+package.json
+  s_37f4c19e9b9925::t_b1e9620006ec4f 7
+test/background.test.mjs
+  s_37f4c19e9b9925::t_2b5c4ae65b89fa 1-131
+test/load.mjs
+  s_37f4c19e9b9925::t_d3654a3bf44c97 1-7
+test/page.test.mjs
+  s_37f4c19e9b9925::t_c203e902544211 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3fd61386cdcab54a972ffdf2d9b8fb8233a8077f",
+  "prompts": {},
+  "sessions": {
+    "s_37f4c19e9b9925": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ae5e1d21-8a50-43ca-bef5-a0555ce96fda",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
