@@ -76,12 +76,36 @@ async function send({ request, url, method, headers, body, redirect }) {
       credentials: 'omit',
       signal: controller.signal,
     });
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.length > MOST_BYTES) throw new Error(`The response has ${Math.round(bytes.length / 1e6)} MB. The extension can pass on up to ${MOST_BYTES / 1e6} MB.`);
+    const bytes = await read(response, controller);
     return { isAllowed: true, kind: response.type, status: response.status, headers: [...response.headers], body: toBase64(bytes) };
   } finally {
     sending.delete(request);
   }
+}
+
+/** The body, piece by piece, so that one that is too large never fills the memory */
+async function read(response, controller) {
+  // Such a stream may never end, so stopping it is how one gets what it sent
+  const isEvents = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'text/event-stream';
+  // Not there for HEAD, 204 and redirects that aren't followed
+  const reader = response.body?.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    while (reader && size <= MOST_BYTES) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      chunks.push(value);
+    }
+  } catch (error) {
+    if (!(isEvents && controller.signal.aborted)) throw error;
+  }
+  if (size > MOST_BYTES) {
+    controller.abort();
+    throw new Error(`The response has more than ${MOST_BYTES / 1e6} MB, which is all the extension can pass on.`);
+  }
+  return new Uint8Array(await new Blob(chunks).arrayBuffer());
 }
 
 /** The server of an address, the way browsers write it for permissions. They leave out the port. */

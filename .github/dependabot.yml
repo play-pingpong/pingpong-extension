@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # There are no packages, only the actions of the workflow
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

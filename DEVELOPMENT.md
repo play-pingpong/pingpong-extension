@@ -22,6 +22,7 @@ Then load the extension as described under [Installation](README.md#installation
 
 | Command | What it does |
 |---|---|
+| `npm test` | Runs the tests of `background.js` and `page.js`, with a fake browser |
 | `npm run pack` | Puts the extension together for each browser, and creates the files for the stores |
 | `npm run pack:safari` | Also creates the Xcode project for Safari |
 | `npx addons-linter builds/firefox` | Runs Mozilla's checks, which also run for every pull request |
@@ -38,6 +39,7 @@ pingpong-extension/
 ├── manifests/
 │   ├── common.json          What all browsers share, including name and version
 │   └── chrome.json, firefox.json, safari.json
+├── test/                    Tests, see below
 ├── scripts/                 Put the versions for each browser together
 └── store/                   Texts, pictures and steps for the stores
 ```
@@ -71,7 +73,7 @@ The messages are `hello`, `allow`, `send`, `stop` and `awake`. `background.js` c
 
 ## Tests
 
-GitHub checks the scripts and packs the extension for every pull request. A warning from Mozilla's checks counts as a failure. Please also try a change by hand in all three browsers: load the extension, open the [web app](https://www.playpingpong.app/table/), send a request to a server that doesn't allow web pages, such as `https://example.com`, and allow access.
+`npm test` checks who may use the extension and what it sends. GitHub runs it, checks the scripts and packs the extension for every pull request. A warning from Mozilla's checks counts as a failure. Please also try a change by hand in all three browsers: load the extension, open the [web app](https://www.playpingpong.app/table/), send a request to a server that doesn't allow web pages, such as `https://example.com`, and allow access.
 
 ## Releasing
 

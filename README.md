@@ -50,7 +50,7 @@ Clicking the toolbar button opens the web app, or switches to the tab where it i
 
 An extension that can send requests deserves a close look. This one is small on purpose: everything you see and use is in the web app, and the extension only does what the app can't.
 
-- **It only answers `www.playpingpong.app/table`.** No other website can reach it, not even other pages of the same site.
+- **It only answers `www.playpingpong.app/table`.** No other website can reach it, but other pages of `www.playpingpong.app` share the app's origin, so a script on one of them could reach it through the app.
 - **It can't send anything until you allow it.** The browser asks for this permission after you click **Allow and send again** in the app, and you can take it back at any time in the browser's settings.
 - **It never adds your browser's cookies** to a request.
 - **It only opens `http` and `https` addresses.**
