@@ -1,0 +1,14 @@
+README.md
+  h_95aea6b4aa8772 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9aaab922e92e8e8ea3c4f929ec263a0b71dae1fa",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
