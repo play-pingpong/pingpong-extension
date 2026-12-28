@@ -2,7 +2,7 @@
 
 # PingPong browser extension
 
-**Lets the PingPong web app reach every API.** A small helper for Chrome, Firefox and Safari that sends the requests a web page isn't allowed to send, only after you agree, and without ever seeing your cookies.
+**Lets the PingPong web app reach every API.** A small companion to the web app, for Chrome, Firefox and Safari. It sends the requests a web page isn't allowed to send, only after you agree, and without ever seeing your cookies.
 
 ![The PingPong web app after a request to a server that doesn't allow web pages: the extension sent it, and the response is shown.](store/1-any-server.png)
 
