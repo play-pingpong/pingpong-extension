@@ -65,7 +65,9 @@ An extension that can send requests deserves a close look. This one is small on 
 
 **Chrome, Edge, Brave and other browsers built on Chromium:** get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/pingpong-api-testing-tool/gbabdmkdmcdoiniobiijnlkamaplleaa).
 
-**Firefox and Safari:** the extension is still being reviewed there. The [downloads page](https://www.playpingpong.app/downloads) will link to it as soon as it is available. Until then, you can install it from the source code.
+**Firefox** (version 142 or newer): get it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/pingpong-api-testing-tool/).
+
+**Safari:** the extension is still being reviewed there. The [downloads page](https://www.playpingpong.app/downloads) will link to it as soon as it is available. Until then, you can install it from the source code.
 
 You need [Node.js](https://nodejs.org) for this, but nothing else has to be installed.
 
