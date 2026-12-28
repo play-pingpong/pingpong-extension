@@ -1,0 +1,19 @@
+README.md
+  s_634943b9c0ae60::t_a9559d5b032969 68-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c332469ad23fd6d53c0728798106549f5b3d057",
+  "prompts": {},
+  "sessions": {
+    "s_634943b9c0ae60": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "50c58d5b-1271-4317-b443-9899b05eb3f2",
+        "model": "headless"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
