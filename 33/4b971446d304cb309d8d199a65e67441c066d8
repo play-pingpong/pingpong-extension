@@ -1,0 +1,25 @@
+DEVELOPMENT.md
+  s_634943b9c0ae60::t_b455a5d274be50 26-29
+package.json
+  s_634943b9c0ae60::t_53b76c52453667 8-12
+scripts/pack.mjs
+  s_634943b9c0ae60::t_c5f78fb30d8e68 2,14-21,25
+store/README.md
+  s_634943b9c0ae60::t_14edca7b6068ea 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "334b971446d304cb309d8d199a65e67441c066d8",
+  "prompts": {},
+  "sessions": {
+    "s_634943b9c0ae60": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "50c58d5b-1271-4317-b443-9899b05eb3f2",
+        "model": "headless"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
