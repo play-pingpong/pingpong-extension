@@ -23,8 +23,10 @@ Then load the extension as described under [Installation](README.md#installation
 | Command | What it does |
 |---|---|
 | `npm test` | Runs the tests of `background.js` and `page.js`, with a fake browser |
-| `npm run pack` | Puts the extension together for each browser, and creates the files for the stores |
-| `npm run pack:safari` | Also creates the Xcode project for Safari |
+| `npm run pack:all`, or `npm run pack` | Puts the extension together for each browser, and creates the files for the Chrome and Firefox stores |
+| `npm run pack:chrome` | The same, only for Chrome |
+| `npm run pack:firefox` | The same, only for Firefox |
+| `npm run pack:safari` | Puts the extension together for Safari, and creates the Xcode project |
 | `npx addons-linter builds/firefox` | Runs Mozilla's checks, which also run for every pull request |
 
 ## Project structure

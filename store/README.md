@@ -7,7 +7,7 @@ It is meant for the maintainers of PingPong. If you only want to use the extensi
 ## Before you upload
 
 1. Raise the version in `manifests/common.json`. A store accepts each version only once.
-2. Run `npm run pack` to create the files:
+2. Run `npm run pack:all` to create the files, or `npm run pack:chrome` or `npm run pack:firefox` for only one:
 
 | Store | File |
 |---|---|
