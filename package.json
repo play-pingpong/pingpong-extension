@@ -5,7 +5,10 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "pack": "node scripts/pack.mjs",
-    "pack:safari": "npm run pack && ./scripts/pack-safari.sh"
+    "pack": "npm run pack:all",
+    "pack:all": "node scripts/pack.mjs",
+    "pack:chrome": "node scripts/pack.mjs chrome",
+    "pack:firefox": "node scripts/pack.mjs firefox",
+    "pack:safari": "node scripts/pack.mjs safari && ./scripts/pack-safari.sh"
   }
 }
